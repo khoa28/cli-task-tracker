@@ -33,6 +33,18 @@ public class TaskManager {
         }
     }
 
+    public void deleteTask(int taskId) {
+        if (list.isEmpty()) throw new IllegalStateException("List is empty.");
+        for (int i=0; i < list.size(); i++) {
+            if (list.get(i).getId() == taskId) {
+                list.remove(i);
+                System.out.println("Task deleted successfully.");
+                return;
+            }
+        }
+        throw new NoSuchElementException("Task not found. Please try again.");
+    }
+
     // Case 3
     public void deleteTask(int id) {
         Task task = findById(id);
