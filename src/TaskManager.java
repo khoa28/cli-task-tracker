@@ -40,6 +40,27 @@ public class TaskManager {
         System.out.println("Task deleted successfully.");
     }
 
+    // Case 4
+    public void updateTaskDescription(int id, String description) {
+        Task task = findById(id);
+        if (task.getId() == id) {
+            task.updateDescription(description);
+            System.out.println("Description changed successfully.");
+        }
+    }
+
+    public void updateTaskStatus(int id, String status) {
+        Task task = findById(id);
+        if (task.getId() == id) {
+            if (status.equalsIgnoreCase("DONE")) {
+                task.markDone();
+            } else if (status.equalsIgnoreCase("IN_PROGRESS")) {
+                task.markInProgress();
+            }
+            System.out.println("Status changed successfully.");
+        }
+    }
+
     public void listDoneTask() {
         for (int i=0; i < list.size(); i++) {
             if (!list.get(i).getStatus().equals(Status.DONE)) {
@@ -66,15 +87,6 @@ public class TaskManager {
             if (task.getStatus().equals(Status.TODO)) {
                 System.out.println(task);
             }
-        }
-    }
-
-    // Case 4
-    public void updateTaskDescription(int id, String description) {
-        Task task = findById(id);
-        if (task.getId() == id) {
-                task.updateDescription(description);
-                System.out.println("Description changed successfully.");
         }
     }
 

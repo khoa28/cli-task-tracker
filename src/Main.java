@@ -53,8 +53,10 @@ public class Main {
 
                                 taskManager.deleteTask(taskId);
                                 deleted = true;
-                            } catch (NoSuchElementException | NumberFormatException e) {
+                            } catch (NoSuchElementException e) {
                                 System.out.println(e.getMessage());
+                            } catch (NumberFormatException e) {
+                                System.out.println("Invalid task ID. Please enter a number.");
                             }
                         } while (!deleted);
                     } catch (IllegalStateException e) {
@@ -79,7 +81,35 @@ public class Main {
                             } catch (NoSuchElementException e) {
                                 System.out.println(e.getMessage());
                             } catch (NumberFormatException e) {
+                                System.out.println("Invalid task ID. Please enter a number.");
+                            } catch (IllegalStateException e) {
                                 System.out.println(e.getMessage());
+                                break;
+                            }
+                        } while (!updated);
+                    } catch (IllegalStateException e) {
+                        System.out.println(e.getMessage());
+                    }
+                    break;
+
+                case 5:
+                    try {
+                        if (taskManager.isEmpty()) throw new IllegalStateException("List is empty.");
+
+                        boolean updated = false;
+                        do {
+                            try {
+                                System.out.print("Input task id: ");
+                                int taskId = Integer.parseInt(sc.nextLine());
+                                System.out.print("Input new status: ");
+                                String status = sc.nextLine();
+
+                                taskManager.updateTaskStatus(taskId, status);
+                                updated = true;
+                            } catch (NoSuchElementException e) {
+                                System.out.println(e.getMessage());
+                            } catch (NumberFormatException e) {
+                                System.out.println("Invalid task ID. Please enter a number.");
                             } catch (IllegalStateException e) {
                                 System.out.println(e.getMessage());
                                 break;
