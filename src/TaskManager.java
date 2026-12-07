@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.NoSuchElementException;
 
 public class TaskManager {
     ArrayList<Task> list = new ArrayList<>();
@@ -8,17 +9,6 @@ public class TaskManager {
         list.add(newTask);
     }
 
-    public void deleteTask(int taskId) {
-        for (int i=0; i < list.size(); i++) {
-            if (list.get(i).getId() == taskId) {
-                list.remove(i);
-                System.out.println("Task deleted successfully.");
-                return;
-            }
-        }
-        System.out.println("Task is not found.");
-    }
-    
     public void listAllTask() {
         if (list.isEmpty()) throw new IllegalStateException("List is empty.");
         System.out.printf("| %-5s | %-20s | %-10s |%n",
@@ -28,6 +18,18 @@ public class TaskManager {
         }
     }
 
+    public void deleteTask(int taskId) {
+        if (list.isEmpty()) throw new IllegalStateException("List is empty.");
+        for (int i=0; i < list.size(); i++) {
+            if (list.get(i).getId() == taskId) {
+                list.remove(i);
+                System.out.println("Task deleted successfully.");
+                return;
+            }
+        }
+        throw new NoSuchElementException("Task not found. Please try again.");
+    }
+
     public void listDoneTask() {
         for (Task task : list) {
             if (!task.getStatus().equals(Status.DONE)) {
@@ -35,7 +37,6 @@ public class TaskManager {
             }
             System.out.println(task);
         }
-
     }
 
     public void listInProgressTask() {
