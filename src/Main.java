@@ -43,20 +43,48 @@ public class Main {
 
                 case 3:
                     try {
-                        if (taskManager.list.isEmpty()) {
-                            throw new IllegalStateException("List is empty.");
-                        }
+                        if (taskManager.isEmpty()) throw new IllegalStateException("List is empty.");
+
                         boolean deleted = false;
                         do {
                             try {
                                 System.out.print("Input task id: ");
                                 int taskId = Integer.parseInt(sc.nextLine());
+
                                 taskManager.deleteTask(taskId);
                                 deleted = true;
                             } catch (NoSuchElementException | NumberFormatException e) {
                                 System.out.println(e.getMessage());
                             }
                         } while (!deleted);
+                    } catch (IllegalStateException e) {
+                        System.out.println(e.getMessage());
+                    }
+                    break;
+
+                case 4:
+                    try {
+                        if (taskManager.isEmpty()) throw new IllegalStateException("List is empty.");
+
+                        boolean updated = false;
+                        do {
+                            try {
+                                System.out.print("Input task id: ");
+                                int taskId = Integer.parseInt(sc.nextLine());
+                                System.out.print("Input new description: ");
+                                String des = sc.nextLine();
+
+                                taskManager.updateTaskDescription(taskId, des);
+                                updated = true;
+                            } catch (NoSuchElementException e) {
+                                System.out.println(e.getMessage());
+                            } catch (NumberFormatException e) {
+                                System.out.println(e.getMessage());
+                            } catch (IllegalStateException e) {
+                                System.out.println(e.getMessage());
+                                break;
+                            }
+                        } while (!updated);
                     } catch (IllegalStateException e) {
                         System.out.println(e.getMessage());
                     }
