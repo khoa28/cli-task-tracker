@@ -1,3 +1,4 @@
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class Main {
@@ -5,12 +6,12 @@ public class Main {
         TaskManager taskManager = new TaskManager();
         Scanner sc = new Scanner(System.in);
 
-        System.out.println(" ===  CLI Task Tracker  ===");
+        System.out.println(" ===  CLI Task Tracker Menu  ===");
         System.out.println("1. Add new task " +
                          "\n2. View all tasks" +
-                         "\n3. Update task's description" +
-                         "\n4. Delete tasks" +
-                         "\n5. Update task status" +
+                         "\n3. Delete tasks" +
+                         "\n4. Update description" +
+                         "\n5. Update status" +
                          "\n6. List all tasks that are done" +
                          "\n7. List all tasks that are not done" +
                          "\n8. List all tasks that are in progress" +
@@ -22,13 +23,16 @@ public class Main {
         while (isRunning) {
             System.out.print("Choose an option (from 1 to 8): ");
             int option = Integer.parseInt(sc.nextLine());
+
             switch(option) {
+
                 case 1:
                     System.out.print("Add task: ");
                     String taskDescription = sc.nextLine();
                     taskManager.addNewTask(taskDescription);
                     System.out.println("Task inserted successfully.");
                     break;
+
                 case 2:
                     try {
                         taskManager.listAllTask();
@@ -36,12 +40,28 @@ public class Main {
                         System.out.println(e.getMessage());
                     }
                     break;
-                case 4:
-                    if (taskManager.list.isEmpty()) throw new IllegalStateException("List is empty.");
-                    System.out.print("Insert task id to delete: ");
-                    int taskId = Integer.parseInt(sc.nextLine());
-                    taskManager.deleteTask(taskId);
+
+                case 3:
+                    try {
+                        if (taskManager.list.isEmpty()) {
+                            throw new IllegalStateException("List is empty.");
+                        }
+                        boolean deleted = false;
+                        do {
+                            try {
+                                System.out.print("Input task id: ");
+                                int taskId = Integer.parseInt(sc.nextLine());
+                                taskManager.deleteTask(taskId);
+                                deleted = true;
+                            } catch (NoSuchElementException | NumberFormatException e) {
+                                System.out.println(e.getMessage());
+                            }
+                        } while (!deleted);
+                    } catch (IllegalStateException e) {
+                        System.out.println(e.getMessage());
+                    }
                     break;
+
                 case 6:
                     try {
                         taskManager.listDoneTask();
@@ -49,21 +69,25 @@ public class Main {
                         System.out.println(e.getMessage());
                     }
                     break;
+
                 case 7:
                     System.out.println("Tasks that are not done: ");
                     System.out.printf("| %-5s | %-20s | %-10s |%n",
                             "ID", "TASK", "STATUS");
                     taskManager.listNotDoneTask();
                     break;
+
                 case 8:
                     System.out.println("Tasks that are in progress: ");
                     System.out.printf("| %-5s | %-20s | %-10s |%n",
                             "ID", "TASK", "STATUS");
                     taskManager.listInProgressTask();
                     break;
+
                 case 9:
                     isRunning = false;
                     break;
+
                 default:
                     throw new IllegalArgumentException("Option is not valid.");
             }
