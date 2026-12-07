@@ -22,19 +22,19 @@ public class Task {
     public LocalDateTime getCreateTime()  { return LocalDateTime.now(); }
     public LocalDateTime getUpdateTime()  { return LocalDateTime.now(); }
 
-    public void updateDescription() {
+    public void updateDescription(String description) {
         this.description = description;
-        this.updatedAt = LocalDateTime.now();
+        //this.updatedAt = LocalDateTime.now();
     }
 
     public void markInProgress() {
         this.status = Status.IN_PROGRESS;
-        this.updatedAt = LocalDateTime.now();
+        //this.updatedAt = LocalDateTime.now();
     }
 
     public void markDone() {
         this.status = Status.DONE;
-        this.updatedAt = LocalDateTime.now();
+        //this.updatedAt = LocalDateTime.now();
     }
 
     @Override
