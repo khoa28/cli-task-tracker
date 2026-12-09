@@ -130,14 +130,14 @@ public class Main {
 
                 case 7:
                     System.out.println("Tasks that are not done: ");
-                    System.out.printf("| %-5s | %-20s | %-10s |%n",
+                    System.out.printf("| %-5s | %-20s | %-15s |%n",
                             "ID", "TASK", "STATUS");
                     taskManager.listNotDoneTask();
                     break;
 
                 case 8:
                     System.out.println("Tasks that are in progress: ");
-                    System.out.printf("| %-5s | %-20s | %-10s |%n",
+                    System.out.printf("| %-5s | %-20s | %-15s |%n",
                             "ID", "TASK", "STATUS");
                     taskManager.listInProgressTask();
                     break;
@@ -149,7 +149,7 @@ public class Main {
                 default:
                     throw new IllegalArgumentException("Option is not valid.");
             }
-            System.out.println("--------------------------");
+            System.out.println("-----------------------------------");
         }
 
     }
