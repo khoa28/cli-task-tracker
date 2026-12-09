@@ -26,23 +26,11 @@ public class TaskManager {
     // Case 2
     public void listAllTask() {
         if (list.isEmpty()) throw new IllegalStateException("List is empty.");
-        System.out.printf("| %-5s | %-20s | %-10s |%n",
-                "ID", "       TASK", "STATUS");
+        System.out.printf("| %-5s | %-17s | %-13s | %-18s | %-18s |%n",
+                "ID", "       TASK", "    STATUS","     Created at","     Updated at");
         for (Task task : list) {
             System.out.println(task);
         }
-    }
-
-    public void deleteTask(int taskId) {
-        if (list.isEmpty()) throw new IllegalStateException("List is empty.");
-        for (int i=0; i < list.size(); i++) {
-            if (list.get(i).getId() == taskId) {
-                list.remove(i);
-                System.out.println("Task deleted successfully.");
-                return;
-            }
-        }
-        throw new NoSuchElementException("Task not found. Please try again.");
     }
 
     // Case 3
@@ -61,6 +49,7 @@ public class TaskManager {
         }
     }
 
+    // Case 5
     public void updateTaskStatus(int id, String status) {
         Task task = findById(id);
         if (task.getId() == id) {
@@ -73,6 +62,7 @@ public class TaskManager {
         }
     }
 
+    // Case 6
     public void listDoneTask() {
         for (int i=0; i < list.size(); i++) {
             if (!list.get(i).getStatus().equals(Status.DONE)) {
@@ -82,6 +72,7 @@ public class TaskManager {
         }
     }
 
+    // Case 8
     public void listInProgressTask() {
         if (list.isEmpty()) throw new IllegalStateException("List is empty.");
         System.out.println("Tasks that are in progress: ");
@@ -92,6 +83,7 @@ public class TaskManager {
         }
     }
 
+    // Case 7
     public void listNotDoneTask() {
         if (list.isEmpty()) throw new IllegalStateException("List is empty.");
         System.out.println("Tasks that are not done: ");
