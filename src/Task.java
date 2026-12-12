@@ -9,8 +9,7 @@ public class Task {
     private LocalDateTime updatedAt;
     private static int lastAddId = 0;
 
-    private static final DateTimeFormatter formatter =
-            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     public Task(String description) {
         this.id = ++lastAddId;
@@ -23,11 +22,16 @@ public class Task {
     public int getId()                    { return id; }
     public String getDescription()        { return description; }
     public Status getStatus()             { return status; }
-    public String getCreateTime() { return createdAt.format(formatter); }
-    public String getUpdateTime() { return updatedAt.format(formatter); }
+    public String getCreateTime()         { return createdAt.format(formatter); }
+    public String getUpdateTime()         { return updatedAt.format(formatter); }
 
     public void updateDescription(String description) {
         this.description = description;
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    public void setNewStatus(Status newStatus) {
+        this.status = newStatus;
         this.updatedAt = LocalDateTime.now();
     }
 

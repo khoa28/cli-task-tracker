@@ -20,6 +20,7 @@ public class Main {
         System.out.println("==========================");
 
         boolean isRunning = true;
+
         while (isRunning) {
             System.out.print("Choose an option (from 1 to 8): ");
             int option = Integer.parseInt(sc.nextLine());
@@ -50,11 +51,10 @@ public class Main {
                             try {
                                 System.out.print("Input task id: ");
                                 int taskId = Integer.parseInt(sc.nextLine());
-
                                 taskManager.deleteTask(taskId);
                                 deleted = true;
                             } catch (NoSuchElementException e) {
-                                System.out.println(e.getMessage());
+                                System.out.println("Task is not found");
                             } catch (NumberFormatException e) {
                                 System.out.println("Invalid task ID. Please enter a number.");
                             }
@@ -73,18 +73,14 @@ public class Main {
                             try {
                                 System.out.print("Input task id: ");
                                 int taskId = Integer.parseInt(sc.nextLine());
-                                System.out.print("Input new description: ");
-                                String des = sc.nextLine();
-
-                                taskManager.updateTaskDescription(taskId, des);
-                                updated = true;
-                            } catch (NoSuchElementException e) {
-                                System.out.println(e.getMessage());
+                                if (taskManager.isTaskFound(taskId)) {
+                                    System.out.print("Input new description: ");
+                                    String description = sc.nextLine();
+                                    taskManager.updateTaskDescription(taskId, description);
+                                    updated = true;
+                                } else System.out.println("Task is not found");
                             } catch (NumberFormatException e) {
                                 System.out.println("Invalid task ID. Please enter a number.");
-                            } catch (IllegalStateException e) {
-                                System.out.println(e.getMessage());
-                                break;
                             }
                         } while (!updated);
                     } catch (IllegalStateException e) {
@@ -96,25 +92,23 @@ public class Main {
                     try {
                         if (taskManager.isEmpty()) throw new IllegalStateException("List is empty.");
 
-                        boolean updated = false;
+                        boolean updateStatus = false;
                         do {
                             try {
                                 System.out.print("Input task id: ");
                                 int taskId = Integer.parseInt(sc.nextLine());
-                                System.out.print("Input new status: ");
-                                String status = sc.nextLine();
-
-                                taskManager.updateTaskStatus(taskId, status);
-                                updated = true;
-                            } catch (NoSuchElementException e) {
-                                System.out.println(e.getMessage());
+                                if (taskManager.isTaskFound(taskId)) {
+                                    System.out.print("Input new status (DONE / IN_PROGRESS): ");
+                                    String status = sc.nextLine();
+                                    taskManager.updateTaskStatus(taskId, status);
+                                    updateStatus = true;
+                                } else System.out.println("Task is not found");
                             } catch (NumberFormatException e) {
                                 System.out.println("Invalid task ID. Please enter a number.");
-                            } catch (IllegalStateException e) {
-                                System.out.println(e.getMessage());
-                                break;
+                            } catch (IllegalArgumentException e) {
+                                System.out.println("Invalid status. Please enter DONE or IN_PROGRESS.");
                             }
-                        } while (!updated);
+                        } while (!updateStatus);
                     } catch (IllegalStateException e) {
                         System.out.println(e.getMessage());
                     }
@@ -122,24 +116,26 @@ public class Main {
 
                 case 6:
                     try {
-                        taskManager.listDoneTask();
-                    } catch (IllegalStateException e) {
+                        taskManager.listByStatus(Status.DONE, "Task that are done: ");
+                    } catch (NoSuchElementException | IllegalStateException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
 
                 case 7:
-                    System.out.println("Tasks that are not done: ");
-                    System.out.printf("| %-5s | %-20s | %-15s |%n",
-                            "ID", "TASK", "STATUS");
-                    taskManager.listNotDoneTask();
+                    try {
+                        taskManager.listByStatus(Status.TODO, "Task that are not done: ");
+                    } catch (NoSuchElementException | IllegalStateException e) {
+                        System.out.println(e.getMessage());
+                    }
                     break;
 
                 case 8:
-                    System.out.println("Tasks that are in progress: ");
-                    System.out.printf("| %-5s | %-20s | %-15s |%n",
-                            "ID", "TASK", "STATUS");
-                    taskManager.listInProgressTask();
+                    try {
+                        taskManager.listByStatus(Status.IN_PROGRESS, "Task that are in progress: ");
+                    } catch (NoSuchElementException | IllegalStateException e) {
+                        System.out.println(e.getMessage());
+                    }
                     break;
 
                 case 9:
