@@ -1,10 +1,15 @@
 import java.util.ArrayList;
+import java.util.List;
 import java.util.NoSuchElementException;
 
 public class TaskManager {
     ArrayList<Task> list = new ArrayList<>();
 
     public boolean isEmpty() { return list.isEmpty(); }
+    private void printHeader() {
+        System.out.printf("| %-5s | %-17s | %-13s | %-18s | %-18s |%n",
+                "ID", "       TASK", "    STATUS", "     Created at", "     Updated at");
+    }
 
     // helper method
     public Task findById(int id) {
@@ -17,6 +22,15 @@ public class TaskManager {
         throw new NoSuchElementException("Task is not found. Please try again.");
     }
 
+    public boolean isTaskFound(int id) {
+        for (Task task : list) {
+            if (task.getId() == id) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // Case 1
     public void addNewTask(String description) {
         Task newTask = new Task(description);
@@ -26,8 +40,7 @@ public class TaskManager {
     // Case 2
     public void listAllTask() {
         if (list.isEmpty()) throw new IllegalStateException("List is empty.");
-        System.out.printf("| %-5s | %-17s | %-13s | %-18s | %-18s |%n",
-                "ID", "       TASK", "    STATUS","     Created at","     Updated at");
+        printHeader();
         for (Task task : list) {
             System.out.println(task);
         }
@@ -50,47 +63,30 @@ public class TaskManager {
     }
 
     // Case 5
-    public void updateTaskStatus(int id, String status) {
+    public void updateTaskStatus(int id, String newStatus) {
         Task task = findById(id);
-        if (task.getId() == id) {
-            if (status.equalsIgnoreCase("DONE")) {
-                task.markDone();
-            } else if (status.equalsIgnoreCase("IN_PROGRESS")) {
-                task.markInProgress();
-            }
-            System.out.println("Status changed successfully.");
-        }
+
+        // throw IllegalArgumentException if input wrong type of Status
+        Status status = Status.valueOf(newStatus.trim().toUpperCase());
+        task.setNewStatus(status);
+
+        System.out.println("Status changed successfully.");
     }
 
-    // Case 6
-    public void listDoneTask() {
-        for (int i=0; i < list.size(); i++) {
-            if (!list.get(i).getStatus().equals(Status.DONE)) {
-                throw new IllegalStateException("No done task are found.");
-            }
-            System.out.println(list.get(i));
-        }
-    }
-
-    // Case 8
-    public void listInProgressTask() {
+    // Case 6,7,8
+    public void listByStatus(Status status, String title) {
         if (list.isEmpty()) throw new IllegalStateException("List is empty.");
-        System.out.println("Tasks that are in progress: ");
+        List<Task> filtered = new ArrayList<>();
         for (Task task : list) {
-            if (task.getStatus().equals(Status.IN_PROGRESS)) {
-                System.out.println(task);
+            if (task.getStatus() == status) {
+                filtered.add(task);
             }
         }
-    }
-
-    // Case 7
-    public void listNotDoneTask() {
-        if (list.isEmpty()) throw new IllegalStateException("List is empty.");
-        System.out.println("Tasks that are not done: ");
-        for (Task task : list) {
-            if (task.getStatus().equals(Status.TODO)) {
-                System.out.println(task);
-            }
+        if (filtered.isEmpty()) throw new NoSuchElementException("There are no tasks with " + status + " status.");
+        System.out.println(title);
+        printHeader();
+        for (Task task : filtered) {
+            System.out.println(task);
         }
     }
 
